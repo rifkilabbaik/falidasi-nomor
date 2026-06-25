@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pendaftaran Member</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+}
+
+select,input{
+    width:100%;
+    padding:10px;
+    box-sizing:border-box;
+}
+
+.phone{
+    display:flex;
+}
+
+.phone span{
+    background:#eee;
+    padding:10px;
+    border:1px solid #ccc;
+    border-right:none;
+}
+
+.phone input{
+    flex:1;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+}
+
+#hasil{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Pendaftaran Member</h2>
+
+<label>Nama Toko</label>
+
+<select id="toko">
+<option value="">Pilih Toko</option>
+
+<option>Labbaik Chicken - Cipasir</option>
+<option>Labbaik Chicken - Cileunyi</option>
+<option>Labbaik Chicken - Pandanwangi</option>
+<option>Labbaik Chicken - Jatos</option>
+<option>Labbaik Chicken - Simpang Lima</option>
+<option>Labbaik Chicken - Cimanuk</option>
+
+</select>
+
+<label>Nomor WhatsApp</label>
+
+<div class="phone">
+<span>+62</span>
+<input
+type="number"
+id="telepon"
+placeholder="81234567890">
+</div>
+
+<button onclick="daftar()">
+Daftar
+</button>
+
+<div id="hasil"></div>
+
+<script>
+
+async function daftar(){
+
+    let toko = document.getElementById("toko").value;
+    let telepon = document.getElementById("telepon").value;
+
+    if(toko==""){
+        alert("Pilih toko");
+        return;
+    }
+
+    if(telepon==""){
+        alert("Masukkan nomor telepon");
+        return;
+    }
+
+    telepon = "+62" + telepon;
+
+    const response = await fetch(
+        "URL_WEB_APP_ANDA",
+        {
+            method:"POST",
+            body:JSON.stringify({
+                toko:toko,
+                telepon:telepon
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    document.getElementById("hasil").innerHTML =
+        result.message;
+}
+
+</script>
+
+</body>
+</html>
