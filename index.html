@@ -1,16 +1,23 @@
 <!DOCTYPE html>
 <html>
 <head>
+
 <meta charset="UTF-8">
-<title>Pendaftaran Member</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Member Labbaik Chicken</title>
 
 <style>
 
 body{
-    font-family: Arial;
+    font-family:Arial;
     max-width:500px;
     margin:auto;
     padding:20px;
+}
+
+h2{
+    text-align:center;
 }
 
 label{
@@ -20,7 +27,7 @@ label{
 
 select,input{
     width:100%;
-    padding:10px;
+    padding:12px;
     box-sizing:border-box;
 }
 
@@ -29,8 +36,8 @@ select,input{
 }
 
 .phone span{
+    padding:12px;
     background:#eee;
-    padding:10px;
     border:1px solid #ccc;
     border-right:none;
 }
@@ -42,12 +49,14 @@ select,input{
 button{
     width:100%;
     margin-top:20px;
-    padding:12px;
+    padding:15px;
+    cursor:pointer;
 }
 
 #hasil{
     margin-top:15px;
     font-weight:bold;
+    text-align:center;
 }
 
 </style>
@@ -61,6 +70,7 @@ button{
 <label>Nama Toko</label>
 
 <select id="toko">
+
 <option value="">Pilih Toko</option>
 
 <option>Labbaik Chicken - Cipasir</option>
@@ -75,53 +85,62 @@ button{
 <label>Nomor WhatsApp</label>
 
 <div class="phone">
-<span>+62</span>
-<input
-type="number"
-id="telepon"
-placeholder="81234567890">
+    <span>+62</span>
+    <input
+        type="number"
+        id="telepon"
+        placeholder="81234567890">
 </div>
 
 <button onclick="daftar()">
-Daftar
+Daftar Member
 </button>
 
 <div id="hasil"></div>
 
 <script>
 
+const WEB_APP =
+"https://script.google.com/macros/s/AKfycbwwfayQ_g2hMy6xJC_kGKjmGGENlTgtkfPSHZptayfaa_UwkTdV2RiDMaWaGOvYEH1Ltw/exec";
+
 async function daftar(){
 
-    let toko = document.getElementById("toko").value;
-    let telepon = document.getElementById("telepon").value;
+    const toko =
+    document.getElementById("toko").value;
 
-    if(toko==""){
+    const hp =
+    document.getElementById("telepon").value;
+
+    if(toko===""){
         alert("Pilih toko");
         return;
     }
 
-    if(telepon==""){
+    if(hp===""){
         alert("Masukkan nomor telepon");
         return;
     }
 
-    telepon = "+62" + telepon;
+    const telepon = "+62" + hp;
+
+    const formData = new FormData();
+
+    formData.append("toko", toko);
+    formData.append("telepon", telepon);
 
     const response = await fetch(
-        "https://script.google.com/macros/s/AKfycbw_R_64T3BpqXzcd4fyAWvxhLXAYQHVyX6nqeBoK9a0P3dPxjkKcYpvQTX3W0UwXBglIg/exec",
+        WEB_APP,
         {
             method:"POST",
-            body:JSON.stringify({
-                toko:toko,
-                telepon:telepon
-            })
+            body:formData
         }
     );
 
     const result = await response.json();
 
-    document.getElementById("hasil").innerHTML =
-        result.message;
+    document.getElementById("hasil")
+    .innerHTML = result.message;
+
 }
 
 </script>
